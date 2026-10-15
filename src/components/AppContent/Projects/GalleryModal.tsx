@@ -224,10 +224,10 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                         </p>
                     )}
                     <div className={`
-                        flex gap-2 justify-center
+                        flex gap-2 justify-start overflow-x-auto 
                         ${
                             isMobile
-                                ? "w-full overflow-x-auto px-1 pb-1 pt-1"
+                                ? "w-full overflow-x-auto pb-1 pt-1 justify-start"
                                 : ""
                         }
                     `}>
@@ -246,7 +246,7 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                                 className={
                                     `cursor-pointer h-12 w-16 rounded-lg object-contain border opacity-60 hover:opacity-100
                                     ${currentImageIndex === index && "border-violet-300/50 opacity-100 ring-2 ring-violet-400/20"}
-                                    transition-colors duration-300 
+                                    transition-colors duration-300 shrink-0
                                     ${
                                         isMobile 
                                             ? "h-14 w-20 shrink-0"
