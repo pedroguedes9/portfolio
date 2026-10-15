@@ -224,7 +224,7 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                         </p>
                     )}
                     <div className={`
-                        flex gap-2 justify-start overflow-x-auto 
+                        flex gap-2 justify-start pt-1 pb-1 overflow-x-auto 
                         ${
                             isMobile
                                 ? "w-full overflow-x-auto pb-1 pt-1 justify-start"
