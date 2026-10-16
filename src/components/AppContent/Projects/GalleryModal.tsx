@@ -18,6 +18,7 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
     const [isZoomed, setIsZoomed] = useState(false)
     const [zoomOrigin, setZoomOrigin] = useState("center center")
     const isMobile = layoutMode === "mobile"
+    const isDesktopMaximized = layoutMode === "desktop-maximized"
 
     const handleImageClick = (event: React.MouseEvent<HTMLImageElement>) => {
         if (isZoomed) {
@@ -224,11 +225,13 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                         </p>
                     )}
                     <div className={`
-                        flex gap-2 justify-start pt-1 pb-1 overflow-x-auto 
+                        flex gap-2 justify-center pt-1 pb-1 overflow-x-auto 
                         ${
                             isMobile
                                 ? "w-full overflow-x-auto pb-1 pt-1 justify-start"
-                                : ""
+                                : !isDesktopMaximized //ele está verificando se NÃO é maximizado (só consegui fazer dessa forma)
+                                    ? "justify-start"
+                                    : ""
                         }
                     `}>
                         {
