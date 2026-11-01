@@ -47,8 +47,8 @@ export const skills: Category[] = [
         pt: "Conceitos",
         en: "Concepts"
     }, items: {
-        pt: ["Responsividade", "Integração de APIs", "Componentização", "Arquitetura MVC"],
-        en: ["Responsive Design", "API Integration", "Componentization", "MVC Architecture"]
+        pt: ["Responsividade", "Integração de APIs", "Componentização", "Arquitetura MVC", "Segurança Web","OWASP Top 10"],
+        en: ["Responsive Design", "API Integration", "Componentization", "MVC Architecture", "Web Security","OWASP Top 10"]
     } },
 
     {id: "deepening", title: {

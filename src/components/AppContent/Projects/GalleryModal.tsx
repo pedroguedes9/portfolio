@@ -7,7 +7,7 @@ import type { LayoutMode } from "../LayoutMode"
 
 
 type GalleryModalProps = {
-    project: Project
+    project: Pick<Project, "title" | "images">
     onClose: () => void
     currentLanguage: Language
     layoutMode: LayoutMode
@@ -18,7 +18,6 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
     const [isZoomed, setIsZoomed] = useState(false)
     const [zoomOrigin, setZoomOrigin] = useState("center center")
     const isMobile = layoutMode === "mobile"
-    const isDesktopMaximized = layoutMode === "desktop-maximized"
 
     const handleImageClick = (event: React.MouseEvent<HTMLImageElement>) => {
         if (isZoomed) {
@@ -106,27 +105,35 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                     ${
                         isMobile
                             ? "h-16 px-4 pt-2"
-                            : "h-12 px-5 justify-center"
+                            : "h-16 px-5"
                     }
                 `} >
-                    <h2 className={`
-                        font-semibold text-white/95 tracking-tight
+                    <div className={`
+                        flex min-w-0 flex-1 flex-col items-center
                         ${
-                            isMobile 
-                                ? "mx-auto max-w-[70%] truncate text-base text-center"
-                                : "absolute left-5 text-lg"
+                            isMobile
+                                ? "items-center text-center px-8"
+                                : "px-10"
                         }
-                    `}
-                    lang={currentLanguage}>
-                        {project.title[currentLanguage]}
-                    </h2>
-                    
-                    {!isMobile && (
-                        <p className="text-sm text-slate-400 font-light max-w-2xl" lang={currentLanguage}>
-                            {project.images[currentImageIndex][currentLanguage]}
-                        </p>
-                    )}
-                    <motion.button 
+                    `}>
+                        <h2 className={`
+                            max-w-full truncate font-semibold text-white/95 tracking-tight 
+                            ${
+                                isMobile
+                                    ? "text-base"
+                                    : "text-lg"
+                            }
+                        `}
+                        lang={currentLanguage}>
+                            {project.title[currentLanguage]}
+                        </h2>
+                        {!isMobile && (
+                            <p className="max-w-full truncate text-sm text-slate-400 font-light" lang={currentLanguage}>
+                                {project.images[currentImageIndex][currentLanguage]}
+                            </p>
+                        )}
+                    </div>
+                    <motion.button
                     whileHover={{scale: 1.1, rotate: 4}}
                     whileTap={{scale: 0.9}}
                     className="absolute right-5 cursor-pointer" 
@@ -225,13 +232,11 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                         </p>
                     )}
                     <div className={`
-                        flex gap-2 justify-center pt-1 pb-1 overflow-x-auto 
+                        flex gap-2 justify-center-safe pt-1 pb-1 overflow-x-auto 
                         ${
                             isMobile
-                                ? "w-full overflow-x-auto pb-1 pt-1 justify-start"
-                                : !isDesktopMaximized //ele está verificando se NÃO é maximizado (só consegui fazer dessa forma)
-                                    ? "justify-start"
-                                    : ""
+                                ? "w-full overflow-x-auto pb-1 pt-1 "
+                                : ""
                         }
                     `}>
                         {
@@ -247,13 +252,13 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                                 aria-label={thumb[currentLanguage]}
                                 lang={currentLanguage}
                                 className={
-                                    `cursor-pointer h-12 w-16 rounded-lg object-contain border opacity-60 hover:opacity-100
-                                    ${currentImageIndex === index && "border-violet-300/50 opacity-100 ring-2 ring-violet-400/20"}
+                                    `cursor-pointer h-12 w-16 rounded-lg border opacity-60 hover:opacity-100
+                                    ${currentImageIndex === index ? "border-violet-300/50 opacity-100 ring-2 ring-violet-400/20" : ""}
                                     transition-colors duration-300 shrink-0
                                     ${
                                         isMobile 
                                             ? "h-14 w-20 shrink-0"
-                                            : "h-12 w-16"
+                                            : ""
                                     }
                                     `}
                                 >
@@ -261,7 +266,7 @@ export const GalleryModal = ({project, onClose, currentLanguage, layoutMode}:Gal
                                     src={thumb.image} 
                                     alt={thumb[currentLanguage]} 
                                     lang={currentLanguage}
-                                    className="h-full w-full object-contain"
+                                    className="h-full w-full object-cover rounded-lg"
                                     loading="lazy"
                                     />
                                 </motion.button>
