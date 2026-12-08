@@ -78,13 +78,13 @@ export const Skills = ({currentLanguage, layoutMode}: SkillsProps) => {
                 const Icon = categoryIcons[category.id]
                 return (
                     <section className={`
-                    flex flex-col gap-2 rounded-2xl border bg-white/5 shadow-md backdrop-blur-sm
-                    hover:border-violet-300/25 hover:bg-white/7 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300
+                    flex flex-col gap-2 rounded-2xl border bg-slate-950/40 shadow-md 
+                    hover:border-violet-300/25 hover:bg-slate-950/30 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300
                     ${category.id === "deepening" 
-                        ? 'border-dashed border-indigo-500/20 bg-white/5 hover:border-indigo-400/40 hover:bg-indigo-500/5' 
+                        ? 'border-dashed border-indigo-500/20 bg-slate-950/40 hover:border-indigo-400/40 hover:bg-indigo-500/5' 
                         : category.id === "softSkills"
-                            ? 'border-dotted border-violet-400/30 bg-white/5 hover:border-violet-400/50 hover:bg-violet-500/5'
-                            : 'border-white/10 bg-white/5 hover:border-violet-300/25 hover:bg-white/7'
+                            ? 'border-dotted border-violet-400/30 bg-slate-950/40 hover:border-violet-400/50 hover:bg-violet-500/5'
+                            : 'border-white/10 bg-slate-950/40 hover:border-violet-300/25 hover:bg-slate-950/30'
                     }
                     ${
                         isMobile
@@ -115,7 +115,7 @@ export const Skills = ({currentLanguage, layoutMode}: SkillsProps) => {
                                     <div className={`
                                         flex flex-row justify-center items-center gap-1 rounded-full border border-white/10 bg-white/8 
                                         text-white/75 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/10 hover:bg-violet-400/10 
-                                        hover:text-white transition-all duration-300
+                                        hover:text-white transition duration-300
                                         ${isMobile ? "px-2.5 py-1 text-[11px]" : "px-3 py-1 text-xs"}
                                     `}
                                     lang={currentLanguage}

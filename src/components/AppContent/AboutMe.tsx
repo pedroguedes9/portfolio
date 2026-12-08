@@ -21,7 +21,7 @@ export const AboutMe = ({currentLanguage, layoutMode}:AboutMeProps) => {
         className={`
             font-medium text-white/90 bg-violet-600/10 border border-violet-500/40 rounded-lg
             shadow-md shadow-transparent hover:shadow-violet-500/30 hover:bg-violet-600/30 hover:border-violet-400/20
-            transition-all duration-300 ease-in-out
+            transition-all duration-300 ease-in-out 
             ${
                 isMobile 
                     ? "w-full max-w-xs mt-1 py-2.5 text-sm text-center "
@@ -70,6 +70,7 @@ export const AboutMe = ({currentLanguage, layoutMode}:AboutMeProps) => {
                                 : "h-40 w-40"
                     }
                 `} 
+                decoding="async"
                 />
                 <h2 className={`
                     mt-4 font-semibold text-white/90  transition-all duration-500  

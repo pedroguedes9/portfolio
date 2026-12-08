@@ -54,10 +54,10 @@ export const Services = ({currentLanguage, layoutMode}:ServicesProps) => {
                     const Icon = service.icon
                     return (
                         <div className={`
-                            group flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5
-                            backdrop-blur-xs hover:bg-white/[0.07] hover:border-violet-300/25
+                            group flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-950/40
+                             hover:bg-slate-950/30 hover:border-violet-300/25
                             hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-500/10
-                            transition-all duration-300
+                            transition duration-300
                             ${!isMobile && !isDesktopMaximized ? "last:col-span-2" : ""}
                             ${
                                 isMobile 
@@ -66,7 +66,7 @@ export const Services = ({currentLanguage, layoutMode}:ServicesProps) => {
                             }
                         `} 
                         key={service.id}>
-                            <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-violet-500/10 border border-violet-300/20 text-violet-200 group-hover:bg-violet-500/20 group-hover:border-violet-300/40 transition-all">
+                            <div className="flex items-center justify-center h-11 w-11 rounded-xl bg-violet-500/10 border border-violet-300/20 text-violet-200 group-hover:bg-violet-500/20 group-hover:border-violet-300/40 transition">
                                 <Icon size={20}/>
                             </div>
                             <div className="flex flex-col gap-2">

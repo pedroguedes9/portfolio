@@ -79,7 +79,7 @@ export const ProjectsContent = ({currentLanguage, layoutMode}:ProjectsContentPro
                                     ? 'bg-violet-400/20 border border-violet-300/30 text-white shadow-violet-500/10 scale-103 hover:brightness-110 hover:border-violet-300/50'
                                     : 'bg-white/6 border border-white/10 text-white/70 hover:bg-white/10 hover:border-white/20 hover:text-white'
                                 }
-                                transition-all duration-300`}
+                                transition duration-300`}
                             key={filter.id}
                             lang={currentLanguage}
                             >
@@ -94,7 +94,7 @@ export const ProjectsContent = ({currentLanguage, layoutMode}:ProjectsContentPro
                 rel="noreferrer"
                 className={`
                     flex justify-center items-center gap-1 backdrop-blur-none bg-black/40 border border-white/10 text-white/80 px-5 
-                    rounded-full hover:bg-black/60 hover:text-white transition-all shadow-lg hover:border-white/20 pointer-events-auto
+                    rounded-full hover:bg-black/60 hover:text-white transition shadow-lg hover:border-white/20 pointer-events-auto
                     ${
                         isMobile ? "text-xs py-2.5" : "py-2 text-sm"
                     }

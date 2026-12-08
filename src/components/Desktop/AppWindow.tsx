@@ -128,21 +128,17 @@ const AppWindow = ({title, onClose, children, containerRef, onMinimize, initialP
                 opacity: 0,
                 width: isMaximized ? "calc(100vw - 32px)" : "700px",
                 height: isMaximized ? "calc(100vh - 96px)" : "500px",
-                backdropFilter: "blur(0px)"
             } }
             animate={ {
                 scale: isTiny ? 0.10 : 1,
                 opacity: isTiny ? 0 : 1,
                 width: isMaximized ? "calc(100vw - 32px)" : "700px",
                 height: isMaximized ? "calc(100vh - 96px)" : "500px",
-                backdropFilter: isMaximized 
-                ? ["blur(0px)", "blur(0px)", "blur(4px)"] 
-                : ["blur(0px)", "blur(0px)", "blur(24px)"]
             } }
             exit={ 
                 isMinimizing
-                ? {scale: 0.15, opacity:0, backdropFilter: "blur(0px)"} 
-                : {scale: 0.92, opacity:0, backdropFilter: "blur(0px)"} 
+                ? {scale: 0.15, opacity:0} 
+                : {scale: 0.92, opacity:0} 
             }
             transition={ {
                 type: "spring",
@@ -168,10 +164,6 @@ const AppWindow = ({title, onClose, children, containerRef, onMinimize, initialP
                     duration: 0.4,
                     ease: easeInOut
                 },
-                backdropFilter: {
-                    duration: 0.6,
-                    times: isMaximized ? [0, 0.8, 1] : [0, 0.1, 1]
-                }
             } }
             drag={!isMaximized}
             dragControls={dragControls}
@@ -186,7 +178,7 @@ const AppWindow = ({title, onClose, children, containerRef, onMinimize, initialP
                     })
                 } }
             style={{ x, y}}
-            className={`flex flex-col overflow-hidden rounded-2xl bg-linear-to-b from-white/10 via-black/20 to-black/40 border-2 border-white/15 shadow-2xl z-40 pointer-events-auto select-none transition-colors duration-300 ${isMaximized ? "bg-slate-950/85" : "bg-slate-950/50"} `}>
+            className={`flex flex-col overflow-hidden rounded-2xl bg-linear-to-b from-white/10 via-black/20 to-black/40 border-2 border-white/15 shadow-2xl z-40 pointer-events-auto select-none transition-colors duration-300 ${isMaximized ? "bg-slate-950/85 backdrop-blur-xs" : "bg-slate-950/50 backdrop-blur-lg"} `}>
                 <div className={`relative flex flex-row  p-3 pointer-events-auto ${isMaximized ? "cursor-auto active:cursor-auto" : "cursor-grab active:cursor-grabbing"} `}
                 onPointerDown={
                         (event) => {

@@ -15,8 +15,8 @@ export const ProjectCard = ({currentLanguage, project, onOpenGallery, layoutMode
     const isMobile = layoutMode === "mobile"
     return (
         <div className={`
-            rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all select-text
-            hover:bg-white/[0.07] hover:border-violet-300/25 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/10
+            rounded-2xl border border-white/10 bg-slate-950/40  transition select-text
+            hover:bg-slate-950/30 hover:border-violet-300/25 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/10
             ${
                 isMobile
                     ? "flex flex-col gap-3 p-3"
@@ -72,7 +72,7 @@ export const ProjectCard = ({currentLanguage, project, onOpenGallery, layoutMode
                         lang={currentLanguage}
                         className={`
                             flex gap-1 items-center font-medium text-white/60 bg-white/5 border border-white/10 rounded-full 
-                            hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition-all
+                            hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition
                             ${
                                 isMobile ? "px-2.5 py-1.5 text-[11px]" : "px-3 py-1.5 text-xs"
                             }
@@ -88,7 +88,7 @@ export const ProjectCard = ({currentLanguage, project, onOpenGallery, layoutMode
                             lang={currentLanguage}
                             className={`
                                 flex gap-1 items-center font-medium text-white/60 bg-white/5 border border-white/10 rounded-full 
-                                hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition-all
+                                hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition
                                 ${
                                     isMobile ? "px-2.5 py-1.5 text-[11px]" : "px-3 py-1.5 text-xs"
                                 }
@@ -105,7 +105,7 @@ export const ProjectCard = ({currentLanguage, project, onOpenGallery, layoutMode
                             lang={currentLanguage}
                             className={`
                                 flex gap-1 items-center font-medium text-white/60 bg-white/5 border border-white/10 rounded-full 
-                                hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition-all
+                                hover:bg-violet-500/20 hover:border-violet-400/30 hover:text-violet-100 transition
                                 ${
                                     isMobile ? "px-2.5 py-1.5 text-[11px]" : "px-3 py-1.5 text-xs"
                                 }

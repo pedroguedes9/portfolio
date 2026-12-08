@@ -49,8 +49,8 @@ export const Journey = ({ currentLanguage, layoutMode }: JourneyProps) => {
                     </div>
                     <div className={`flex-1 min-w-0 ${isLast ? "" : "pb-6"}`}>
                         <article className={`
-                            flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/5
-                            backdrop-blur-xs hover:bg-white/[0.07] hover:border-violet-300/25 transition-all duration-300
+                            flex flex-col gap-2 rounded-2xl border border-white/10 bg-slate-950/40
+                             hover:bg-slate-950/30 hover:border-violet-300/25 transition duration-300
                             ${isMobile ? "p-4" : "p-5"}
                         `}>
                         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -91,7 +91,7 @@ export const Journey = ({ currentLanguage, layoutMode }: JourneyProps) => {
                                 <button
                                 type="button"
                                 onClick={() => setSelectedItem(item)}
-                                className="mt-2 w-fit overflow-hidden rounded-xl border border-white/10 hover:border-violet-300/40 transition-all duration-300 cursor-pointer">
+                                className="mt-2 w-fit overflow-hidden rounded-xl border border-white/10 hover:border-violet-300/40 transition duration-300 cursor-pointer">
                                     <img
                                     src={item.images[0].image}
                                     alt={item.images[0][currentLanguage]}
